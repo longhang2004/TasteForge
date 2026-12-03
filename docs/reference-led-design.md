@@ -6,11 +6,11 @@ The first pilot demonstrated visual differences and contrast changes, but that i
 
 1. Identify the user's primary work, information relationships, consequence and relevant state/recovery needs. Reuse the existing system and product context.
 2. Choose [proportional effort](lean-workflows.md): Fast for a bounded correction, Standard for a clear task structure, Explore for a consequential unresolved structure or requested alternatives. Standard does not require research or prototypes by default.
-3. Inspect user references first when supplied. Research task-relevant sources only for the missing decision. For Explore, compare two small runnable task slices with shared content/behavior and neutral styling: information order, navigation/disclosure, decision placement and recovery. Choose for task fit, then polish one.
-4. Record the decision compactly in existing guidance when persistence helps; a local edit needs no new plan document. Keep source observations/reuse terms and actual evidence distinct from inference. Do not randomize incompatible interaction models or invent steps for novelty.
-5. Apply a coherent visual treatment and inspect the actual task at minimum-supported/representative widths and relevant entry/review/error states. Capture natural post-action viewport/focus before optional top/full-page views, fix demonstrated issues and recheck. Stop at the agreed acceptance boundary, retaining unresolved questions.
+3. Inspect the closest relevant reference for the missing decision. Read the exact state or file and limit claims to the evidence it provides. For Explore, compare two small runnable task slices with shared content, behavior and rough styling. Choose for task fit, then polish one.
+4. Record what the source showed, the project fact that makes it applicable, and the decision or tradeoff it changes. Check rights for each reused asset. A bounded edit can keep this reasoning in the final review.
+5. Inspect the actual task at the minimum and representative widths. Review task fit and product specificity separately. Test whether the layout still makes sense with another product's content, and fix an interchangeable composition at the level of what is shown together or when it appears. Capture natural post-action viewport and focus before optional full-page views.
 
-The skill entrypoint starts one relevant workflow. [Research and planning](../skills/tasteforge/workflows/research-and-plan.md), [task archetypes](../skills/tasteforge/references/layout-archetypes.md), [source pointers](../skills/tasteforge/references/reference-sources.md) and [the compact plan template](../skills/tasteforge/references/ux-plan-template.md) are opened as needed, not loaded as a required reading chain.
+The skill entrypoint starts one relevant workflow. Open [research and planning](../skills/tasteforge/workflows/research-and-plan.md), [task archetypes](../skills/tasteforge/references/layout-archetypes.md), [reference evidence rules](../skills/tasteforge/references/reference-sources.md) and [the compact plan template](../skills/tasteforge/references/ux-plan-template.md) when they resolve a decision.
 
 The [structure and revision workflow](../skills/tasteforge/workflows/structure-and-revise.md) turns structural uncertainty into runnable alternatives and connects actual rendered issues to edits. Keep the exercise bounded to the representative task; do not force prototypes for small refinements or invent extra navigation for novelty.
 
@@ -29,6 +29,8 @@ The original `suggest`/`generate` engine still ranks 20 validated visual profile
 External research is performed through the coding agent's permitted tools. CLI core operations remain offline. Without browsing or the CLI, use project evidence and bundled task archetypes, state the missing evidence, and continue with a documented manual design plan.
 
 ## Worked plans and evaluation
+
+- [Landing comparison and independent reference-selection exercise](../site/evidence/reference-rework/README.md) show the evidence rules used for a rendered product page and a separate planning request.
 
 - [Inventory worked composition](../examples/inventory-workbench/README.md): two runnable neutral alternatives share data and behavior; the selected interface retains a compact desktop comparison and focused mobile detail/review/recovery. Its render/revision record keeps actual findings separate from pending human approval and user testing. It is an agent-authored candidate, not another blinded comparison or a validated universal layout.
 
