@@ -7,7 +7,7 @@ import AxeBuilder from '../examples/inventory-workbench/tools/node_modules/@axe-
 import { chromium } from '../examples/inventory-workbench/tools/node_modules/playwright/index.mjs';
 
 const base = new URL(process.env.TASTEFORGE_SITE_URL ?? 'http://127.0.0.1:4181');
-const landing = new URL('/site/', base);
+const landing = new URL(process.env.TASTEFORGE_SITE_PATH ?? '/site/', base);
 const output = resolve(process.argv[2] ?? '.tmp/site-check');
 const names = ['Northline Stockroom', 'Kiln Notes', 'Bench Notes', 'Form Index'];
 const browser = await chromium.launch();

@@ -8,7 +8,7 @@ The local design intelligence engine turns a product brief into **Design DNA**: 
 
 The beta.2 skill uses [proportional workflows](docs/lean-workflows.md): Fast for bounded corrections, Standard for a clear new screen/flow, and Explore when structure is genuinely undecided. It loads references as needed and can reuse an optional browser checkpoint helper with existing Playwright. No model service or new CLI command is required.
 
-[Product landing](site/README.md) · [Documentation](docs/README.md) · [CLI reference](docs/cli.md) · [Agent Skill](skills/tasteforge/SKILL.md) · [Releases](https://github.com/longhang2004/TasteForge/releases)
+[Product landing](https://tasteforge-eight.vercel.app/) · [Landing source](site/README.md) · [Documentation](docs/README.md) · [CLI reference](docs/cli.md) · [Agent Skill](skills/tasteforge/SKILL.md) · [Releases](https://github.com/longhang2004/TasteForge/releases)
 
 ## TasteForge at a glance
 
