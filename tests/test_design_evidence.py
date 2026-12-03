@@ -1,9 +1,11 @@
 """Public indexes may change their rankings. Exercise their contracts offline."""
 
 import importlib.util
+import gzip
 import io
 import json
 import unittest
+import zlib
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
@@ -17,7 +19,7 @@ spec.loader.exec_module(search)
 
 
 class DesignEvidenceTest(unittest.TestCase):
-    def invoke(self, index, query, response):
+    def invoke(self, index, query, response, headers=None):
         stdout, stderr = io.StringIO(), io.StringIO()
         with patch.object(search.sys, "argv", ["find-design-evidence", index, query]), \
              patch.object(search, "urlopen") as fetch, \
@@ -25,7 +27,10 @@ class DesignEvidenceTest(unittest.TestCase):
             if isinstance(response, Exception):
                 fetch.side_effect = response
             else:
-                fetch.return_value = io.BytesIO(json.dumps(response).encode())
+                raw = response if isinstance(response, bytes) else json.dumps(response).encode()
+                stream = io.BytesIO(raw)
+                stream.headers = headers or {}
+                fetch.return_value = stream
             status = search.main()
         return status, stdout.getvalue(), stderr.getvalue()
 
@@ -59,6 +64,45 @@ class DesignEvidenceTest(unittest.TestCase):
         result = json.loads(output)
         self.assertEqual(result["retryAfterSeconds"], 20)
         self.assertEqual(result["leads"][0]["url"], "https://ux.stackexchange.com/questions/5")
+
+    def test_compressed_questions_keep_leads_and_backoff(self):
+        data = {"items": [{"question_id": 5, "title": "How?"}], "backoff": 20}
+        raw = json.dumps(data).encode()
+        for encoded, headers in (
+            (gzip.compress(raw), {"Content-Encoding": "gzip"}),
+            (gzip.compress(raw), {}),
+            (zlib.compress(raw), {"Content-Encoding": "deflate"}),
+        ):
+            with self.subTest(headers=headers):
+                status, output, error = self.invoke("questions", "chart annotations", encoded, headers)
+                self.assertEqual((status, error), (0, ""))
+                result = json.loads(output)
+                self.assertEqual(result["retryAfterSeconds"], 20)
+                self.assertEqual(result["leads"], [{"title": "How?", "url": "https://ux.stackexchange.com/questions/5"}])
+
+    def test_size_limit_applies_before_and_after_decompression(self):
+        for raw, headers in (
+            (b" " * 1_048_577, {}),
+            (gzip.compress(b" " * 1_048_577), {"Content-Encoding": "gzip"}),
+            (zlib.compress(b" " * 1_048_577), {"Content-Encoding": "deflate"}),
+        ):
+            with self.subTest(headers=headers):
+                status, output, error = self.invoke("questions", "chart annotations", raw, headers)
+                self.assertEqual((status, output), (1, ""))
+                self.assertIn("response too large", error)
+
+    def test_broken_or_unsupported_compression_has_no_traceback(self):
+        raw = json.dumps({"items": []}).encode()
+        for encoded, headers in (
+            (gzip.compress(raw)[:-6], {"Content-Encoding": "gzip"}),
+            (b"broken", {"Content-Encoding": "deflate"}),
+            (raw, {"Content-Encoding": "br"}),
+        ):
+            with self.subTest(headers=headers):
+                status, output, error = self.invoke("questions", "chart annotations", encoded, headers)
+                self.assertEqual((status, output), (1, ""))
+                self.assertIn("unavailable", error)
+                self.assertNotIn("Traceback", error)
 
     def test_systems_link_to_repository(self):
         rows = [{"full_name": "city/design-system"}, {"full_name": "wrong/with/extra"}]

@@ -1,13 +1,16 @@
 """Find public design research leads. Run with --help for the available indexes."""
 
 import argparse
+import gzip
 from html import unescape
+import io
 import json
 import re
 import sys
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
+import zlib
 
 
 # Public search endpoints return metadata; result pages are opened by the host.
@@ -18,6 +21,28 @@ ENDPOINTS = {
     "systems": "https://api.github.com/search/repositories",
 }
 LIMIT = 5
+MAX_RESPONSE_BYTES = 1024 * 1024
+
+
+def response_json(response):
+    raw = response.read(MAX_RESPONSE_BYTES + 1)
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise ValueError("search response too large")
+    headers = getattr(response, "headers", None) or {}
+    encoding = headers.get("Content-Encoding", "").strip().lower()
+    if encoding in ("gzip", "x-gzip") or (not encoding and raw.startswith(b"\x1f\x8b")):
+        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as decoded:
+            raw = decoded.read(MAX_RESPONSE_BYTES + 1)
+    elif encoding == "deflate":
+        decoder = zlib.decompressobj()
+        raw = decoder.decompress(raw, MAX_RESPONSE_BYTES + 1)
+        if len(raw) <= MAX_RESPONSE_BYTES and (not decoder.eof or decoder.unused_data):
+            raise ValueError("incomplete or trailing compressed response")
+    elif encoding not in ("", "identity"):
+        raise ValueError(f"unsupported response encoding: {encoding}")
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise ValueError("search response too large after decompression")
+    return json.loads(raw)
 
 
 def search_url(index, query):
@@ -78,20 +103,18 @@ def main():
     request = Request(search_url(args.index, query), headers={
         "User-Agent": "TasteForge-Design-Research/1.0 (+https://github.com/longhang2004/TasteForge)",
         "Accept": "application/json",
+        "Accept-Encoding": "gzip",
     })
     try:
         with urlopen(request, timeout=12) as response:
-            raw = response.read(1024 * 1024 + 1)
-        if len(raw) > 1024 * 1024:
-            raise ValueError("search response too large")
-        data = json.loads(raw)
+            data = response_json(response)
         result = {"index": args.index, "query": query, "leads": leads(args.index, data)}
         if args.index == "questions" and "backoff" in data:
             result["retryAfterSeconds"] = data["backoff"]
     except HTTPError as error:
         print(f"{args.index}: HTTP {error.code}; retry-after: {error.headers.get('Retry-After', 'unspecified')}", file=sys.stderr)
         return 1
-    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+    except (OSError, EOFError, zlib.error, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"{args.index}: search unavailable ({error})", file=sys.stderr)
         return 1
     print(json.dumps(result, ensure_ascii=False, indent=2))
