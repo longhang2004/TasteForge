@@ -18,7 +18,7 @@ For Explore, add only what helps choose:
 - Same decision/recovery states inspected at wide/narrow widths.
 - Selected relationship and rejection reason; polish only the winner.
 
-For actual research, retain source URL/path/revision, inspected material, observation versus inference, adaptation/rejection, and applicable reuse terms. If no browsing occurred, identify local evidence honestly.
+For each material source, record the exact URL/path, inspected state, observed relationship, project-specific transfer and check. Include reuse terms when reusing material. See the [reference evidence rules](reference-sources.md#transfer-the-useful-relationship).
 
 For implementation review, use **target/state/width → observed issue → change → rechecked result → uncertainty**. Label natural viewport, optional top/full-page captures and actual scroll/focus. Separate source facts, runtime tests, AI judgment and human observations; absence of findings is not conformance or user validation.
 

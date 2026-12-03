@@ -30,10 +30,12 @@ try {
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     assert.ok(
       await page.evaluate(() =>
-        [...document.fonts].some((font) => font.family === 'Archivo' && font.status === 'loaded'),
+        [...document.fonts].some(
+          (font) => font.family === 'Newsreader' && font.status === 'loaded',
+        ),
       ),
     );
-    const selected = page.locator('figure:visible');
+    const selected = page.locator('.proof:visible');
     const radio = page.getByRole('radio');
     assert.equal(await radio.count(), 4);
     await page.screenshot({
@@ -48,15 +50,24 @@ try {
 
     for (const [index, name] of names.entries()) {
       assert.equal(await selected.count(), 1);
-      assert.equal(await selected.locator('strong').innerText(), name);
+      assert.equal(await selected.locator('.case-title').innerText(), name);
       assert.equal(
         await radio.nth(index).getAttribute('value'),
         await selected.getAttribute('data-proof'),
       );
       assert.ok(await radio.nth(index).isChecked());
       assert.ok(await radio.nth(index).evaluate((input) => input.matches(':focus-visible')));
-      const image = selected.locator('img');
-      await image.evaluate((element) => element.decode());
+      const images = selected.locator('img');
+      assert.equal(await images.count(), 2);
+      const sizes = await images.evaluateAll(async (elements) =>
+        Promise.all(
+          elements.map(async (image) => {
+            await image.decode();
+            return [image.naturalWidth, image.naturalHeight];
+          }),
+        ),
+      );
+      assert.deepEqual(sizes[0], sizes[1]);
       const hasOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth > innerWidth,
       );
@@ -143,7 +154,7 @@ try {
   const noScript = await browser.newPage({ javaScriptEnabled: false });
   await noScript.goto(landing.href);
   await noScript.getByText('Reading', { exact: true }).click();
-  assert.equal(await noScript.locator('figure:visible strong').innerText(), 'Bench Notes');
+  assert.equal(await noScript.locator('.proof:visible .case-title').innerText(), 'Bench Notes');
   assert.equal(await noScript.getByRole('button', { name: 'Copy commands' }).count(), 0);
   report.galleryWithoutScript = true;
   assert.ok(
