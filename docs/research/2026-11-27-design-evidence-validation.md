@@ -40,4 +40,6 @@ Run `python3 evals/runs/2026-11-27-design-evidence/verify.py` to check the saved
 
 The trail attribution survived those mechanical checks. We inspected the TfL passage and revised the shipped guide to keep a published observation, a requirement supplied by the brief and a proposed adaptation distinct when moving between media. The archived output retains the original error. No UI was built in this planning trial.
 
+A later pass reviewed an archived AGY response generated after the guide change. The agent attributed its source and requirements more clearly in a fictional maritime museum brief. The resulting [catalog spec](2026-12-12-maritime-collection-spec.md) defines the missing-data state, a product-specific visual treatment and browser acceptance checks for the next implementation.
+
 The subsequent [3 December response-handling review](2026-12-03-design-evidence-hardening.md) adds compressed-response and decoded-size regressions, independent review and a separate live smoke record. It preserves this earlier research/trial record and its limitations.
