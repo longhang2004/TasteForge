@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "version": "2026.11.06.1",
-  "reviewedAt": "2026-11-06",
+  "version": "2026.12.13.1",
+  "reviewedAt": "2026-12-13",
   "sources": [
     {
       "id": "shadcn-task-page",
@@ -314,7 +314,8 @@
         "Use one restrained status accent; identity and numbers retain the strongest type hierarchy."
       ],
       "tradeoff": "Dense rows increase comparison capacity but leave little room for descriptive or visual differences. A focused list/detail view can reduce narrow-screen scanning.",
-      "sourceIds": ["shadcn-task-page", "shadcn-task-table"]
+      "sourceIds": ["shadcn-task-page", "shadcn-task-table"],
+      "preferWhen": ["compare-records", "urgent-work", "lookup-id", "aligned-rows"]
     },
     {
       "id": "work-input-output",
@@ -390,7 +391,9 @@
         "Use a single highlight for the selected period, keeping surrounding data quiet enough to compare."
       ],
       "tradeoff": "A summary makes periodic review faster but adds a layer between operator and record. Its added complexity needs a real decision that the overview supports.",
-      "sourceIds": ["shadcn-dashboard"]
+      "sourceIds": ["shadcn-dashboard"],
+      "preferWhen": ["trend"],
+      "avoidWhen": ["urgent-work"]
     },
     {
       "id": "commerce-object-conditions",
@@ -429,7 +432,9 @@
         "Connect ruled specifications to the options and complete cost so the visual object and purchase conditions stay one decision."
       ],
       "tradeoff": "An object-led sheet can communicate material and construction but delay fit and action. A familiar compact product page is equally valid when imagery provides little additional evidence.",
-      "sourceIds": ["commerce-product", "commerce-description"]
+      "sourceIds": ["commerce-product", "commerce-description"],
+      "preferWhen": ["specifications", "compare-records"],
+      "avoidWhen": ["missing-images"]
     },
     {
       "id": "commerce-option-sequence",
@@ -467,7 +472,8 @@
         "Give the complete total and commitment a shared typographic level so the cost is read with the action."
       ],
       "tradeoff": "A linear stack makes dependencies legible but can become long. Complex bookings may need a staged flow with a persistent review summary; that behavior was not observed upstream.",
-      "sourceIds": ["commerce-description"]
+      "sourceIds": ["commerce-description"],
+      "preferWhen": ["dependent-options"]
     },
     {
       "id": "commerce-featured-assortment",
@@ -503,7 +509,9 @@
         "Choose crops that preserve the distinguishing product feature; a larger tile must not merely magnify empty background."
       ],
       "tradeoff": "A weighted assortment creates an editorial lead at the cost of equal comparison. A regular grid is preferable when customers must compare peers.",
-      "sourceIds": ["commerce-featured"]
+      "sourceIds": ["commerce-featured"],
+      "preferWhen": ["curated-selection"],
+      "avoidWhen": ["missing-images"]
     },
     {
       "id": "reading-document-map",
@@ -579,7 +587,8 @@
         "Give examples and expected results a consistent inset because users compare what they did with what should happen."
       ],
       "tradeoff": "A procedure makes order explicit but can hide the larger conceptual model. Include context when a reader must choose among methods rather than follow one.",
-      "sourceIds": ["starlight-steps"]
+      "sourceIds": ["starlight-steps"],
+      "preferWhen": ["sequential-steps"]
     },
     {
       "id": "reading-evidence-margin",
@@ -617,7 +626,8 @@
         "Anchor every margin note to a named figure or claim; spacing makes the correspondence visible without invented ornament."
       ],
       "tradeoff": "The upstream source supports a reading column and local map, not evidence annotations or saved-place behavior. The proposed margin increases inspection space but interrupts narrative rhythm.",
-      "sourceIds": ["starlight-page", "starlight-toc"]
+      "sourceIds": ["starlight-page", "starlight-toc"],
+      "preferWhen": ["annotated-evidence"]
     },
     {
       "id": "exploration-query-results",
@@ -655,7 +665,9 @@
         "Use equal visual area for peer objects so ranking comes from labelled relevance rather than accidental size."
       ],
       "tradeoff": "A grid supports visual discovery but exposes fewer comparable attributes. An indexed list can be better for material, dimension or date comparison.",
-      "sourceIds": ["commerce-search"]
+      "sourceIds": ["commerce-search"],
+      "preferWhen": ["visual-browse"],
+      "avoidWhen": ["missing-images", "aligned-rows"]
     },
     {
       "id": "exploration-hierarchy-path",
@@ -693,7 +705,8 @@
         "Reserve stronger weight for the current destination, leaving siblings readable and comparable."
       ],
       "tradeoff": "The inspected wrapper delegates hierarchy rendering to another component; group behavior and keyboard handling were not verified. A flat alphabetical index is often faster for known-item lookup.",
-      "sourceIds": ["starlight-sidebar", "starlight-page"]
+      "sourceIds": ["starlight-sidebar", "starlight-page"],
+      "preferWhen": ["hierarchy"]
     },
     {
       "id": "exploration-choice-index",
@@ -731,7 +744,54 @@
         "Keep repeated entries on a common baseline; reserve any asymmetry for real editorial priority."
       ],
       "tradeoff": "The source provides a grid container, not search, destination copy or state handling. A plain linked list is more efficient when titles alone distinguish the choices.",
-      "sourceIds": ["starlight-card-grid"]
+      "sourceIds": ["starlight-card-grid"],
+      "preferWhen": ["peer-routes"],
+      "avoidWhen": ["aligned-rows"]
+    },
+    {
+      "id": "exploration-record-register",
+      "title": "Collection record register",
+      "group": "exploration",
+      "family": "ruled-ledger",
+      "tasks": ["portfolio"],
+      "tags": ["archive", "lookup", "identifier", "attributes", "register"],
+      "density": "balanced",
+      "complexity": "medium",
+      "suitableFor": [
+        "Visitors identify records by inventory code or compare shared attributes.",
+        "The collection must stay searchable when photographs are unavailable."
+      ],
+      "avoid": [
+        "Visitors recognize objects mainly through visually distinctive images.",
+        "Records have no useful shared fields or stable identifiers."
+      ],
+      "preferWhen": [
+        "compare-records",
+        "lookup-id",
+        "missing-images",
+        "specifications",
+        "aligned-rows"
+      ],
+      "anatomy": [
+        "Search scope and active filters",
+        "Stable ID and record name",
+        "Comparable attributes with units",
+        "Record details and return"
+      ],
+      "narrow": "Keep ID and name together above a short list of labelled values. Restore the active filter and focus to the opened record on return.",
+      "states": [
+        "Exact identifier lookup",
+        "Missing photograph or measurement",
+        "No results and reset",
+        "Failed lookup and retry with the same query",
+        "Return to filtered records"
+      ],
+      "artDirection": [
+        "Align values by unit beside stable identifiers. Use measured ticks only for comparable dimensions with real values.",
+        "When an image is missing, let the name and material carry the row. Omit empty image frames and invented measurements."
+      ],
+      "tradeoff": "The register supports exact lookup at the cost of visual browsing. The inspected table and search sources inform the structure. Filter recovery and a text-first narrow layout are proposed adaptations.",
+      "sourceIds": ["shadcn-task-table", "commerce-search"]
     }
   ]
 }

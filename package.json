@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "tasteforge": "node packages/cli/dist/index.js",
     "pack:smoke": "node scripts/smoke-packages.mjs",
-    "check": "pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && vitest run"
+    "eval:compositions": "node evals/contextual-compositions/run.mjs . cases.json --check && node evals/contextual-compositions/run.mjs . paraphrases.json --check",
+    "check": "pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && vitest run && pnpm eval:compositions"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",

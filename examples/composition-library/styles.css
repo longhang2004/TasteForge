@@ -562,7 +562,8 @@ footer {
     gap: 1.5rem;
   }
   h1 {
-    font-size: clamp(3.25rem, 14vw, 5rem);
+    font-size: clamp(2.9rem, 14vw, 5rem);
+    overflow-wrap: anywhere;
   }
   .section-heading {
     flex-direction: column;

@@ -11,7 +11,8 @@ TasteForge is an open-source Agent Skill and deterministic TypeScript CLI for UI
 - [Proportional UI workflows](lean-workflows.md): Fast/Standard/Explore effort, compact context, source-grounded copy and optional natural-state browser checkpoints.
 - [Reference-led UX planning](reference-led-design.md): research real product/pattern sources, compare task structures before visual treatments, and understand what the current CLI does and does not automate.
 - [Offline reference catalog](reference-catalog.md): 642 attributed records, seeded external style inspiration, task-tagged template observations, baseline review gates, and reproducible ingestion.
-- [Composition field guide](../examples/composition-library/README.md): twelve original relationship cards, source observations, schematic previews and conditional inspiration selection.
+- [Composition field guide](../examples/composition-library/README.md): thirteen original relationship cards, source observations, schematic previews and conditional inspiration selection.
+- [Contextual design specs 18–22](superpowers/specs/2026-12-13-design-decisions/18-contextual-compositions.md) and [English and Vietnamese evaluation](../evals/contextual-compositions/README.md) explain the decision rules, their evidence and known gaps.
 - [Runnable template library](../examples/template-library/README.md): six task families with design recipes, runnable previews and evidence.
 - [Composition continuation and integration review](composition-continuation-review.md): final matched pilot, review decisions, technical checks and remaining scope.
 - [Typography expansion](typography-expansion.md): six additional font families/pairs, pinned OFL files, sampled glyph/loading checks and known language limits.

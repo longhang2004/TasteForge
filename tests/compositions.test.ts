@@ -9,6 +9,87 @@ import { inspire } from '../packages/core/src/references.js';
 import { defaultBrief } from '../packages/core/src/schemas.js';
 
 describe('original composition evidence and selection', () => {
+  it.each([
+    'Photographs unavailable',
+    'Search by photo even when photos are missing',
+    'Browse without photographs',
+    'Không có ảnh bìa',
+  ])('respects absent media across the entire pack for %s', (goal) => {
+    for (const task of ['portfolio', 'commerce']) {
+      const report = inspire({ ...defaultBrief, goals: [goal] }, { task });
+      expect(report.contextSignals).toContain('missing-images');
+      for (const { composition } of report.inspirations) {
+        expect(['query-result-grid', 'weighted-assortment', 'object-decision-sheet']).not.toContain(
+          composition?.family,
+        );
+      }
+    }
+  });
+
+  it('understands explicit row comparison and local negation without forbidding visual comparisons', () => {
+    const run = (query: string) => inspire(defaultBrief, { task: 'portfolio', query });
+    for (const prompt of ["Don't browse by photo", 'Đừng duyệt qua ảnh']) {
+      expect(run(prompt).contextSignals).not.toContain('visual-browse');
+    }
+    expect(run('No photos but compare dimensions').contextSignals).toContain('compare-records');
+    expect(run('Browse by photos').inspirations[0]?.composition?.family).toBe('query-result-grid');
+    expect(
+      run('Compare widths in rows').inspirations.every(
+        (p) => p.composition?.family === 'ruled-ledger',
+      ),
+    ).toBe(true);
+    expect(
+      run('Compare photographs').inspirations.some(
+        (p) => p.composition?.family === 'query-result-grid',
+      ),
+    ).toBe(true);
+  });
+
+  it('uses English and Vietnamese goals to distinguish visual browsing from record comparison', () => {
+    const select = (goal: string) =>
+      inspire({ ...defaultBrief, goals: [goal] }, { task: 'portfolio', count: 1, seed: 9 })
+        .inspirations[0]!;
+    const photos = select('Explore an archive by photo');
+    const register = select('Đối chiếu kích thước khi không có ảnh'.normalize('NFD'));
+    expect(photos.composition?.id).toBe('exploration-query-results');
+    expect(register.composition?.id).toBe('exploration-record-register');
+    expect(register.fit.compositionSignals).toContain('missing-images');
+    expect(register.composition?.artDirection.join(' ')).toContain('unit');
+  });
+
+  it('excludes incompatible lower choices and never relaxes a fixed density', () => {
+    const brief = { ...defaultBrief, goals: ['Look up a record without photos'] };
+    const pack = inspire(brief, { task: 'portfolio', count: 3, query: 'browse by photo' });
+    expect(
+      pack.inspirations.some((entry) => entry.composition?.family === 'query-result-grid'),
+    ).toBe(false);
+    expect(pack.compositionExclusions).toContainEqual({
+      id: 'exploration-query-results',
+      reason: expect.stringContaining('missing-images'),
+    });
+    const fixed = inspire(
+      { ...brief, existingConstraints: { density: 'dense' } },
+      { task: 'portfolio' },
+    );
+    expect(fixed.inspirations.every((entry) => entry.composition === null)).toBe(true);
+  });
+
+  it('keeps old cards usable and reads neither a brand nor a negated phrase as a positive cue', () => {
+    const old = structuredClone(compositionLibrary);
+    for (const card of old.entries) {
+      delete card.preferWhen;
+      delete card.avoidWhen;
+    }
+    expect(compositionLibrarySchema.safeParse(old).success).toBe(true);
+    const neutral = inspire(
+      { ...defaultBrief, goals: ['Do not browse by photo'], brandPersonality: ['monthly trends'] },
+      { task: 'portfolio', count: 1 },
+    );
+    expect(neutral.contextSignals).toEqual([]);
+    const query = inspire(defaultBrief, { task: 'dashboard', query: 'urgent queue' });
+    expect(query.inspirations[0]?.fit.compositionSignals).toContain('urgent-work');
+  });
+
   it('binds inspected source pointers to revision/path/hash evidence without claiming rendered upstream behavior', async () => {
     const manifest = JSON.parse(
       await readFile(

@@ -13,6 +13,8 @@ Global options work before or after the command: `--project <existing-directory>
 
 Brief paths default to `.tasteforge/brief.json`. Inputs must be project-local; absolute inputs within `--project` are accepted. No interactive prompts are required. Commands never silently overwrite output. Dry runs print planned filenames and validate inputs but do not expose a full rendered artifact preview.
 
+For `inspire`, short English and Vietnamese task phrases in the goals and `--query` can affect composition choice. With an archive brief, try `--task portfolio --query 'tra cứu theo mã khi không có ảnh'`. In JSON, read `contextSignals`, `inspirations[].fit.compositionSignals` and `compositionExclusions` together. The [selection rules](reference-catalog.md#original-composition-library-and-selection-update) describe what happens on a conflict or an unrecognized phrase.
+
 ## Brief contract
 
 Required: nonempty `productType`, `industry`, `audience[]`, `goals[]`, `brandPersonality[]`. Values are free-text with exact tag/word matching; use the catalog's vocabulary for useful results:

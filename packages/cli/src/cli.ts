@@ -186,10 +186,40 @@ export async function run(argv: string[]): Promise<number> {
         const brief = await context(root, opts.brief);
         const { inspire } = await import('@tasteforge/core/references');
         const report = inspire(brief, opts);
+        const exclusions = report.compositionExclusions.filter(
+          (entry) => entry.reason !== 'Indexed task does not match.',
+        );
         output(
           report,
           format,
-          `Reference inspiration (${report.catalogVersion}; selection ${report.selectionVersion}), task ${report.task}, seed ${report.seed}.\n${report.inspirations.map((p, i) => `${i + 1}. ${p.style.title} (${p.style.id})\n   Composition: ${p.composition?.title ?? 'No eligible composition'}\n   Source structure: ${p.template?.id ?? 'No indexed task match'}\n   Visual family: ${p.fit.visualFamily}; repeat multiplier ${p.fit.familyRepeatPenalty}\n   Read: tasteforge catalog ${p.style.id} --format json`).join('\n\n')}\n\nAlways apply ${report.requiredGates.length} review gates; ${report.rules.length} contextual rule references selected.\n${report.requiredGates.map((g) => `- ${g.id}: ${g.check}`).join('\n')}\n\n${report.limitations.join('\n')}`,
+          [
+            `Reference inspiration (${report.catalogVersion}, selection ${report.selectionVersion}), task ${report.task}, seed ${report.seed}.`,
+            ...(report.contextSignals.length
+              ? [`Task signals: ${report.contextSignals.join(', ')}`]
+              : []),
+            ...exclusions.map(({ id, reason }) => `Excluded ${id}: ${reason}`),
+            ...report.inspirations.map((p, i) => {
+              const lines = [
+                `${i + 1}. ${p.style.title} (${p.style.id})`,
+                `   Composition: ${p.composition?.title ?? 'No eligible composition'}`,
+              ];
+              if (p.fit.compositionSignals.length)
+                lines.push(`   Matched task signals: ${p.fit.compositionSignals.join(', ')}`);
+              if (p.composition) {
+                lines.push(`   Art direction: ${p.composition.artDirection.join(' ')}`);
+                lines.push(`   Tradeoff: ${p.composition.tradeoff}`);
+              }
+              lines.push(
+                `   Source structure: ${p.template?.id ?? 'No indexed task match'}`,
+                `   Visual family: ${p.fit.visualFamily}, repeat multiplier ${p.fit.familyRepeatPenalty}`,
+                `   Read: tasteforge catalog ${p.style.id} --format json`,
+              );
+              return lines.join('\n');
+            }),
+            `Always apply ${report.requiredGates.length} review gates. ${report.rules.length} contextual rule references selected.`,
+            report.requiredGates.map((g) => `- ${g.id}: ${g.check}`).join('\n'),
+            report.limitations.join('\n'),
+          ].join('\n\n'),
         );
       },
     );

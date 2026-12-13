@@ -17,3 +17,7 @@ Two visitors can arrive at the same museum with opposite needs. One recognizes a
 Call the ordinary CLI and the core function. Show the recognized cues and the concrete design consequence in the report. An imageless lookup must retain the ID even when a result lacks dimensions. A visual browse request must still allow image-led discovery. Fixed-seed runs must survive reordering. Include neutral, negated and decomposed Vietnamese prompts and check every requested result for hard exclusions. Record a new selection version and preserve the offline catalog and existing brief format.
 
 Use the [paired evaluation](22-paired-evaluation.md) before and after the change. The first decision covers the composition family. Validating a generated screen involves the rendered task and a separate design review.
+
+## Related decisions
+
+Use the [art direction examples](19-art-direction.md) to turn the relationship into visible choices. The [design system study](20-design-system-research.md) documents the sources and limits of each transfer. The [rendered critique](21-rendered-critique.md) covers typography, repetition and recovery. See the [paired results](../../../../evals/contextual-compositions/README.md) for current coverage.

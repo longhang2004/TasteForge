@@ -100,6 +100,68 @@ async function visibleFocus(page) {
     };
   });
 }
+
+// Add test-only text to the real specimen rows after recording the unmodified guide.
+const vietnamese = [
+  { role: 'error', px: 14, text: 'Lỗi: số lượng phải từ 1 đến 50.' },
+  { role: 'units', px: 16, text: 'Khối lượng 1.250,5 kg · 42 × 30 cm' },
+  { role: 'heading', px: 24, text: 'Trường học ở Huế'.normalize('NFD') },
+];
+async function checkVietnamese(page, width, fallback = false) {
+  const samples = page.locator('.specimen .sample[lang="vi"]');
+  assert.equal(await samples.count(), 5);
+  await samples.evaluateAll((nodes, cases) => {
+    for (const sample of nodes) {
+      sample.replaceChildren();
+      for (const { role, px, text } of cases) {
+        const line = document.createElement('span');
+        line.dataset.probe = role;
+        line.style.cssText = `display:block;font-size:${px}px`;
+        line.textContent = text;
+        sample.append(line);
+      }
+    }
+  }, vietnamese);
+  await page.evaluate(() => document.fonts.ready);
+  const state = fallback ? 'vi-fallback' : 'vi-local';
+  await page.locator('[data-font="archivo"] .sample').scrollIntoViewIfNeeded();
+  await inspect(page, width, state);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('DOM.enable');
+  await cdp.send('CSS.enable');
+  const { root } = await cdp.send('DOM.getDocument');
+  const mappings = [];
+  for (const sample of await samples.all()) {
+    const id = await sample.evaluate((el) => el.closest('.specimen').dataset.font);
+    for (const { role, px } of vietnamese) {
+      const selector = `[data-font="${id}"] [data-probe="${role}"]`;
+      const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+      const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId });
+      const layout = await page.locator(selector).evaluate((el) => ({
+        size: parseFloat(getComputedStyle(el).fontSize),
+        width: el.clientWidth,
+        height: el.clientHeight,
+        overflow: el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight + 1,
+      }));
+      mappings.push({ id, role, layout, fonts });
+      assert.equal(layout.size, px);
+      assert(layout.width && layout.height && !layout.overflow, `${selector} fits`);
+      assert(
+        fonts.length &&
+          fonts.every(
+            (font) =>
+              font.glyphCount > 0 &&
+              (fallback
+                ? !font.isCustomFont
+                : font.isCustomFont && font.familyName.toLowerCase().startsWith(id)),
+          ),
+        `${selector} ${state}: ${JSON.stringify(fonts)}`,
+      );
+    }
+  }
+  await cdp.detach();
+  report.checks.push({ width, state: `${state}-mapping`, cases: vietnamese, mappings });
+}
 try {
   for (const width of [1440, 390, 320]) {
     const context = await browser.newContext({
@@ -109,7 +171,8 @@ try {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(url);
-    await page.locator('.composition').nth(11).waitFor();
+    await page.locator('.composition').nth(12).waitFor();
+    assert.equal(await page.locator('.composition').count(), 13);
     await page.waitForFunction(() =>
       document.querySelector('#font-status').textContent.includes('6 of 6'),
     );
@@ -147,8 +210,16 @@ try {
     }
     for (const group of ['work', 'commerce', 'reading', 'exploration']) {
       await page.locator(`[data-group="${group}"]`).click();
-      assert.equal(await page.locator('.composition').count(), 3, `${group} has three entries`);
+      assert.equal(await page.locator('.composition').count(), group === 'exploration' ? 4 : 3);
     }
+    await page.locator('#task').selectOption('portfolio');
+    await page.locator('#query').fill('register');
+    assert.equal(await page.locator('.composition').count(), 1);
+    const register = page.locator('.composition[data-id="exploration-record-register"]');
+    assert(await register.locator('.anatomy.ruled-ledger').isVisible());
+    await register.locator('summary').click();
+    assert(await register.locator('details[open] .detail-body').isVisible());
+    await inspect(page, width, 'portfolio-register');
     await page.getByRole('button', { name: 'Reset filters', exact: true }).click();
     await page.locator('#task').selectOption('form');
     assert.equal(await page.locator('.composition').count(), 1);
@@ -156,7 +227,7 @@ try {
     assert.equal(await page.locator('.composition').count(), 0);
     await inspect(page, width, 'empty');
     await page.getByRole('button', { name: 'Show all compositions' }).click();
-    assert.equal(await page.locator('.composition').count(), 12);
+    assert.equal(await page.locator('.composition').count(), 13);
     assert.equal(
       await page.locator('[data-group="all"]').evaluate((el) => el === document.activeElement),
       true,
@@ -195,6 +266,7 @@ try {
     await page.locator('[data-group="work"]').click();
     await page.evaluate(() => window.scrollTo(0, 0));
     await inspect(page, width, 'work-overview', true);
+    await checkVietnamese(page, width);
     assert.deepEqual(errors, []);
     await context.close();
   }
@@ -207,7 +279,8 @@ try {
   await inspect(errorPage, 390, 'load-error');
   await errorPage.unroute('**/compositions.json');
   await errorPage.getByRole('button', { name: 'Retry loading' }).click();
-  await errorPage.locator('.composition').nth(11).waitFor();
+  await errorPage.locator('.composition').nth(12).waitFor();
+  assert.equal(await errorPage.locator('.composition').count(), 13);
   report.checks.push({
     width: 390,
     state: 'load-retry',
@@ -224,6 +297,10 @@ try {
   assert.equal(await fontPage.locator('.specimen[data-loaded="false"]').count(), 6);
   await fontPage.locator('#type').scrollIntoViewIfNeeded();
   await inspect(fontPage, 390, 'font-fallback');
+  for (const width of [390, 320, 1440]) {
+    await fontPage.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
+    await checkVietnamese(fontPage, width, true);
+  }
   await fontContext.close();
 } catch (error) {
   report.failures.push(error.stack);
