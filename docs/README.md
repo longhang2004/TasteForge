@@ -4,6 +4,7 @@ TasteForge is an open-source Agent Skill and deterministic TypeScript CLI for UI
 
 ## Start here
 
+- [Product landing preview](../site/README.md) for an interactive introduction and four runnable design examples.
 - [Project overview and installation](../README.md): capabilities, requirements, source quickstart, and frequently asked questions.
 - [CLI reference](cli.md): commands, brief fields, hard constraints, scoring configuration, exit codes, and audit rule coverage.
 - [Agent Skill](../skills/tasteforge/SKILL.md): progressive-disclosure instructions for coding agents, with creation, redesign, and refinement workflows. The skill remains useful without the CLI.

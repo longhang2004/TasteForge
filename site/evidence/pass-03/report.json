@@ -1,0 +1,184 @@
+{
+  "browser": "156.0.8078.4",
+  "viewports": [
+    {
+      "width": 1440,
+      "failures": [],
+      "states": [
+        {
+          "name": "Northline Stockroom",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr"
+          ]
+        },
+        {
+          "name": "Kiln Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr"
+          ]
+        },
+        {
+          "name": "Bench Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr"
+          ]
+        },
+        {
+          "name": "Form Index",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr"
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "failures": [],
+      "states": [
+        {
+          "name": "Northline Stockroom",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr"
+          ]
+        },
+        {
+          "name": "Kiln Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr"
+          ]
+        },
+        {
+          "name": "Bench Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr"
+          ]
+        },
+        {
+          "name": "Form Index",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr"
+          ]
+        }
+      ],
+      "naturalSwitch": {
+        "scrollY": 107,
+        "focused": "commerce"
+      }
+    },
+    {
+      "width": 320,
+      "failures": [],
+      "states": [
+        {
+          "name": "Northline Stockroom",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "Kiln Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "Bench Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        },
+        {
+          "name": "Form Index",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": [
+            "aria-prohibited-attr",
+            "color-contrast"
+          ]
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "case": "operational",
+      "condition": "adapted",
+      "status": 200,
+      "name": "Northline Stockroom"
+    },
+    {
+      "case": "operational",
+      "condition": "conventional",
+      "status": 200,
+      "name": "Northline Stockroom"
+    },
+    {
+      "case": "commerce",
+      "condition": "adapted",
+      "status": 200,
+      "name": "Kiln Notes"
+    },
+    {
+      "case": "commerce",
+      "condition": "conventional",
+      "status": 200,
+      "name": "Kiln Notes"
+    },
+    {
+      "case": "editorial",
+      "condition": "adapted",
+      "status": 200,
+      "name": "Bench Notes"
+    },
+    {
+      "case": "editorial",
+      "condition": "conventional",
+      "status": 200,
+      "name": "Bench Notes"
+    },
+    {
+      "case": "collection",
+      "condition": "adapted",
+      "status": 200,
+      "name": "Form Index"
+    },
+    {
+      "case": "collection",
+      "condition": "conventional",
+      "status": 200,
+      "name": "Form Index"
+    }
+  ],
+  "clipboard": {
+    "success": true,
+    "recovery": true
+  },
+  "galleryWithoutScript": true,
+  "passed": true,
+  "elapsedSeconds": 29.75
+}
