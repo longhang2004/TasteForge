@@ -1,0 +1,75 @@
+
+> tasteforge-workspace@0.2.0-beta.2 check /var/tmp/tasteforge-design-evidence-20261203
+> pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && vitest run
+
+
+> tasteforge-workspace@0.2.0-beta.2 build /var/tmp/tasteforge-design-evidence-20261203
+> pnpm -r build
+
+Scope: 3 of 4 workspace projects
+packages/knowledge build$ tsc -p tsconfig.json
+packages/knowledge build: Done
+packages/core build$ tsc -p tsconfig.json
+packages/core build: Done
+packages/cli build$ tsc -p tsconfig.json && node scripts/prepare.mjs
+packages/cli build: Done
+
+> tasteforge-workspace@0.2.0-beta.2 typecheck /var/tmp/tasteforge-design-evidence-20261203
+> pnpm -r typecheck && tsc -p tests/tsconfig.json
+
+Scope: 3 of 4 workspace projects
+packages/knowledge typecheck$ tsc -p tsconfig.json --noEmit
+packages/knowledge typecheck: Done
+packages/core typecheck$ tsc -p tsconfig.json --noEmit
+packages/core typecheck: Done
+packages/cli typecheck$ tsc -p tsconfig.json --noEmit
+packages/cli typecheck: Done
+
+> tasteforge-workspace@0.2.0-beta.2 lint /var/tmp/tasteforge-design-evidence-20261203
+> eslint . --max-warnings 0
+
+
+> tasteforge-workspace@0.2.0-beta.2 format:check /var/tmp/tasteforge-design-evidence-20261203
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+ RUN  v3.2.7 /var/tmp/tasteforge-design-evidence-20261203
+
+ ✓ tests/audit-imports.test.ts (19 tests) 1295ms
+   ✓ bounded static stylesheet audit > enforces supplied file, edge, definition and UTF-8 byte budgets  711ms
+   ✓ bounded static stylesheet audit > reuses equivalent shared contexts and rejects excessive distinct contexts  336ms
+ ✓ tests/core.test.ts (16 tests) 2318ms
+   ✓ deterministic controlled exploration > low creativity concentrates on more relevant candidates across seeds  1573ms
+ ✓ tests/references.test.ts (11 tests) 1691ms
+   ✓ attributed offline reference catalog > rejects duplicate IDs, dangling sources and duplicate references  364ms
+   ✓ attributed offline reference catalog > searches, paginates and discloses full text and license on explicit lookup  306ms
+ ✓ tests/audit-imports-cli.test.ts (7 tests) 24165ms
+   ✓ opt-in import audit CLI > loads project-local imports beyond the selected entry and preserves default JSON/exit behavior  7320ms
+   ✓ opt-in import audit CLI > keeps missing, remote, conditional, excluded and escaping imports visible as review  6826ms
+   ✓ opt-in import audit CLI > rejects original symlink directory/file components and hardlinked imports  4845ms
+   ✓ opt-in import audit CLI > refuses a FIFO before opening an imported stylesheet  1144ms
+   ✓ opt-in import audit CLI > allows explicit generated-token imports without requiring generated DNA  1057ms
+   ✓ opt-in import audit CLI > leaves JSX/TSX source audit intact and never executes module imports  1334ms
+   ✓ opt-in import audit CLI > returns a narrow-path error on over-budget selected CSS roots  1634ms
+ ✓ tests/cli.test.ts (9 tests) 28551ms
+   ✓ CLI integration and exit contract > reads the external catalog and samples attributed inspiration without writing project artifacts  6369ms
+   ✓ CLI integration and exit contract > initializes, loads context, suggests, generates, and audits example source  5985ms
+   ✓ CLI integration and exit contract > previews without any filesystem writes  1252ms
+   ✓ CLI integration and exit contract > never silently overwrites initialized or generated artifacts  2865ms
+   ✓ CLI integration and exit contract > rejects linked output directories and files, including with force  1371ms
+   ✓ CLI integration and exit contract > refuses path traversal and symlink reads outside the project  1315ms
+   ✓ CLI integration and exit contract > returns readable errors for malformed briefs, unknown directions, and invalid options  4099ms
+   ✓ CLI integration and exit contract > fails on malformed sources and can explicitly report without failing  3858ms
+   ✓ CLI integration and exit contract > refuses concurrent writes and malformed persisted DNA  1433ms
+ ✓ tests/audit.test.ts (10 tests) 205ms
+ ✓ tests/compositions.test.ts (3 tests) 584ms
+   ✓ original composition evidence and selection > reproduces complete packs after composition/source reordering and filters fixed density/complexity  327ms
+ ✓ tests/typography.test.ts (8 tests) 241ms
+
+ Test Files  8 passed (8)
+      Tests  83 passed (83)
+   Start at  10:33:38
+   Duration  39.66s (transform 1.89s, setup 0ms, collect 11.45s, tests 59.05s, environment 5ms, prepare 1.65s)
+

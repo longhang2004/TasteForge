@@ -8,7 +8,9 @@ The local design intelligence engine turns a product brief into **Design DNA**: 
 
 The beta.2 skill uses [proportional workflows](docs/lean-workflows.md): Fast for bounded corrections, Standard for a clear new screen/flow, and Explore when structure is genuinely undecided. It loads references as needed and can reuse an optional browser checkpoint helper with existing Playwright. No model service or new CLI command is required.
 
-[Documentation](docs/README.md) · [CLI reference](docs/cli.md) · [Agent Skill](skills/tasteforge/SKILL.md) · [Releases](https://github.com/longhang2004/TasteForge/releases)
+[Product landing](https://tasteforge-eight.vercel.app/) · [Landing source](site/README.md) · [Documentation](docs/README.md) · [CLI reference](docs/cli.md) · [Agent Skill](skills/tasteforge/SKILL.md) · [Releases](https://github.com/longhang2004/TasteForge/releases)
+
+Ask the skill to research a specific design decision, such as how visitors should browse a textile archive when some objects lack photographs. Its [design evidence guide](skills/tasteforge/references/design-evidence.md) explains how to find published studies, firsthand discussion and design-system examples on the live web. A bundled Python helper can search four public indexes without API keys. The [research record](docs/research/2026-11-27-design-preferences.md) shows how the evidence changed three design briefs.
 
 ## TasteForge at a glance
 

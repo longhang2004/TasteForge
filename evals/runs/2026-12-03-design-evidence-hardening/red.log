@@ -1,0 +1,92 @@
+.......
+======================================================================
+FAIL: test_broken_or_unsupported_compression_has_no_traceback (test_design_evidence.DesignEvidenceTest) (headers={'Content-Encoding': 'br'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/hi/src/personal_repos/TasteForge/tests/test_design_evidence.py", line 103, in test_broken_or_unsupported_compression_has_no_traceback
+    self.assertEqual((status, output), (1, ""))
+AssertionError: Tuples differ: (0, '{\n  "index": "questions",\n  "query"[39 chars]}\n') != (1, '')
+
+First differing element 0:
+0
+1
+
++ (1, '')
+- (0,
+-  '{\n'
+-  '  "index": "questions",\n'
+-  '  "query": "chart annotations",\n'
+-  '  "leads": []\n'
+-  '}\n')
+
+======================================================================
+FAIL: test_compressed_questions_keep_leads_and_backoff (test_design_evidence.DesignEvidenceTest) (headers={'Content-Encoding': 'gzip'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/hi/src/personal_repos/TasteForge/tests/test_design_evidence.py", line 78, in test_compressed_questions_keep_leads_and_backoff
+    self.assertEqual((status, error), (0, ""))
+AssertionError: Tuples differ: (1, "questions: search unavailable ('utf-8[64 chars])\n") != (0, '')
+
+First differing element 0:
+1
+0
+
++ (0, '')
+- (1,
+-  "questions: search unavailable ('utf-8' codec can't decode byte 0x8b in "
+-  'position 1: invalid start byte)\n')
+
+======================================================================
+FAIL: test_compressed_questions_keep_leads_and_backoff (test_design_evidence.DesignEvidenceTest) (headers={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/hi/src/personal_repos/TasteForge/tests/test_design_evidence.py", line 78, in test_compressed_questions_keep_leads_and_backoff
+    self.assertEqual((status, error), (0, ""))
+AssertionError: Tuples differ: (1, "questions: search unavailable ('utf-8[64 chars])\n") != (0, '')
+
+First differing element 0:
+1
+0
+
++ (0, '')
+- (1,
+-  "questions: search unavailable ('utf-8' codec can't decode byte 0x8b in "
+-  'position 1: invalid start byte)\n')
+
+======================================================================
+FAIL: test_compressed_questions_keep_leads_and_backoff (test_design_evidence.DesignEvidenceTest) (headers={'Content-Encoding': 'deflate'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/hi/src/personal_repos/TasteForge/tests/test_design_evidence.py", line 78, in test_compressed_questions_keep_leads_and_backoff
+    self.assertEqual((status, error), (0, ""))
+AssertionError: Tuples differ: (1, "questions: search unavailable ('utf-8[64 chars])\n") != (0, '')
+
+First differing element 0:
+1
+0
+
++ (0, '')
+- (1,
+-  "questions: search unavailable ('utf-8' codec can't decode byte 0x9c in "
+-  'position 1: invalid start byte)\n')
+
+======================================================================
+FAIL: test_size_limit_applies_before_and_after_decompression (test_design_evidence.DesignEvidenceTest) (headers={'Content-Encoding': 'gzip'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/hi/src/personal_repos/TasteForge/tests/test_design_evidence.py", line 92, in test_size_limit_applies_before_and_after_decompression
+    self.assertIn("response too large", error)
+AssertionError: 'response too large' not found in "questions: search unavailable ('utf-8' codec can't decode byte 0x8b in position 1: invalid start byte)\n"
+
+======================================================================
+FAIL: test_size_limit_applies_before_and_after_decompression (test_design_evidence.DesignEvidenceTest) (headers={'Content-Encoding': 'deflate'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/hi/src/personal_repos/TasteForge/tests/test_design_evidence.py", line 92, in test_size_limit_applies_before_and_after_decompression
+    self.assertIn("response too large", error)
+AssertionError: 'response too large' not found in "questions: search unavailable ('utf-8' codec can't decode byte 0x9c in position 1: invalid start byte)\n"
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.110s
+
+FAILED (failures=6)
