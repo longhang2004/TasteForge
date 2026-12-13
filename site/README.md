@@ -1,6 +1,6 @@
 # TasteForge product landing
 
-The [public landing](https://tasteforge-eight.vercel.app/) is deployed on Vercel.
+The [Vercel production site](https://tasteforge-eight.vercel.app/) serves the previous landing. The comparison revision in this branch is available for local review.
 
 Serve the repository root and open [the landing](http://localhost:4181/site/).
 
@@ -8,9 +8,9 @@ Serve the repository root and open [the landing](http://localhost:4181/site/).
 python3 -m http.server 4181 --bind 127.0.0.1
 ```
 
-The opening pairs the product pitch with a working design review surface. Switch tasks to see how the maintained studies prioritize a decision. Use **Open demo** for the task-adapted layout or **Conventional layout** for the paired version. Each pair uses a shared fictional fixture. The sequence below the examples connects those layout decisions to the skill workflow, the catalog and the CLI audit scope.
+Switch tasks to compare two captures from the same fictional fixture and decision state. Each caption describes the layout choice and opens that implementation. On narrow screens the captures act as thumbnails, and the two layout links remain adjacent. The tradeoff below the pair identifies what each arrangement gives the visitor.
 
-The visual direction uses heavyweight Archivo, an ink and cobalt palette, and a proof frame that gives the study screenshots room to carry their own visual identities. Screenshots come from [TasteForge's composition studies](../examples/composition-studies/README.md). The [acceptance record](../examples/composition-studies/acceptance.json) documents their scope. Archivo is bundled under the [SIL Open Font License](../examples/composition-library/fonts/archivo/OFL.txt) with [source metadata](../examples/composition-library/fonts/specimens.json). The mark and UI are original CSS and HTML.
+The landing uses an editorial spread to show the two compositions at the same scale. The original screenshots come from [TasteForge's composition studies](../examples/composition-studies/README.md) and retain their natural scroll and focus. Newsreader is bundled under the [SIL Open Font License](../examples/composition-library/fonts/newsreader/OFL.txt) with [source metadata](../examples/composition-library/fonts/specimens.json). See [the design and review record](evidence/reference-rework/README.md) for provenance, the before/after and the checks.
 
 ## Verification
 

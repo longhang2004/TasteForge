@@ -9,13 +9,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIES = Path("examples/composition-studies")
-ARCHIVO = Path("examples/composition-library/fonts/archivo")
-CAPTURES = (
-    "operational-adapted-1440-detail.png",
-    "commerce-adapted-1440-entry.png",
-    "editorial-adapted-1440-entry.png",
-    "collection-adapted-1440-entry.png",
-)
+NEWSREADER = Path("examples/composition-library/fonts/newsreader")
+CAPTURE_STATES = {
+    "operational": "detail",
+    "commerce": "entry",
+    "editorial": "entry",
+    "collection": "entry",
+}
 
 
 def build(output, revision):
@@ -68,10 +68,11 @@ def build(output, revision):
         copy(STUDIES / name)
     for asset in sorted((ROOT / STUDIES / "assets").glob("*.svg")):
         copy(asset.relative_to(ROOT))
-    for name in CAPTURES:
-        copy(STUDIES / "evidence/pass-04" / name)
-    for name in ("Archivo[wdth,wght].ttf", "OFL.txt"):
-        copy(ARCHIVO / name)
+    for case, state in CAPTURE_STATES.items():
+        for condition in ("conventional", "adapted"):
+            copy(STUDIES / "evidence/pass-04" / f"{case}-{condition}-1440-{state}.png")
+    for name in ("Newsreader[opsz,wght].ttf", "OFL.txt"):
+        copy(NEWSREADER / name)
 
     # Pages serves a real 404 response for missing assets when a 404 page exists.
     (output / "404.html").write_text(

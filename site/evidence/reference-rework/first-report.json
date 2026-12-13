@@ -1,0 +1,156 @@
+{
+  "browser": "156.0.8078.4",
+  "viewports": [
+    {
+      "width": 1440,
+      "failures": [],
+      "states": [
+        {
+          "name": "Northline Stockroom",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Kiln Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Bench Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Form Index",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "failures": [],
+      "states": [
+        {
+          "name": "Northline Stockroom",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Kiln Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Bench Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Form Index",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        }
+      ],
+      "naturalSwitch": {
+        "scrollY": 95,
+        "focused": "commerce"
+      }
+    },
+    {
+      "width": 320,
+      "failures": [],
+      "states": [
+        {
+          "name": "Northline Stockroom",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Kiln Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Bench Notes",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        },
+        {
+          "name": "Form Index",
+          "hasOverflow": false,
+          "violations": [],
+          "needsManualReview": []
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "case": "operational",
+      "condition": "conventional",
+      "status": 200,
+      "name": "Northline Stockroom"
+    },
+    {
+      "case": "operational",
+      "condition": "adapted",
+      "status": 200,
+      "name": "Northline Stockroom"
+    },
+    {
+      "case": "commerce",
+      "condition": "conventional",
+      "status": 200,
+      "name": "Kiln Notes"
+    },
+    {
+      "case": "commerce",
+      "condition": "adapted",
+      "status": 200,
+      "name": "Kiln Notes"
+    },
+    {
+      "case": "editorial",
+      "condition": "conventional",
+      "status": 200,
+      "name": "Bench Notes"
+    },
+    {
+      "case": "editorial",
+      "condition": "adapted",
+      "status": 200,
+      "name": "Bench Notes"
+    },
+    {
+      "case": "collection",
+      "condition": "conventional",
+      "status": 200,
+      "name": "Form Index"
+    },
+    {
+      "case": "collection",
+      "condition": "adapted",
+      "status": 200,
+      "name": "Form Index"
+    }
+  ],
+  "clipboard": {
+    "success": true,
+    "recovery": true
+  },
+  "galleryWithoutScript": true,
+  "passed": true,
+  "elapsedSeconds": 18.42
+}
