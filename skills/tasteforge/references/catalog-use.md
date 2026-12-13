@@ -30,6 +30,15 @@ Without a useful brief or supported command, continue from project evidence; do 
 
 `inspire` returns original task-matched composition cards (or null), attributed external treatments, a separately attributed source template (or null), contextual rules and ten baseline gates. Read a composition's suitable/avoid conditions, anatomy, narrow behavior and tradeoff before adapting it. Its source pointers distinguish inspected source facts from proposed behavior; it is not a ready-made application. Selection checks indexed task, fixed density and complexity; other content preconditions need interpretation. All gates remain applicable regardless of sample count. Retain actual task/fixed constraints and unknown compatibility. Imported IDs cannot generate validated DNA.
 
+When the visitor's task is implicit, restate only facts supported by the brief in `--query`. For example, an archive with identifiers and no photography can use either language with a compatible portfolio brief.
+
+```bash
+tasteforge inspire --task portfolio --query 'lookup by ID without photos' --count 1 --seed 42 --format json
+tasteforge inspire --task portfolio --query 'tra cứu theo mã khi không có ảnh' --count 1 --seed 42 --format json
+```
+
+Inspect `contextSignals`, each result's `fit.compositionSignals` and `compositionExclusions`. The phrase matcher reads both goals and query. A query does not erase constraints or resolve a contradiction in the brief. If it misses a need, make the design decision from the actual content and explain the gap. Never add an unsupported goal to force a particular card.
+
 Known visual families receive a soft repeat penalty based on coarse editorial labels. Evaluate retrieved styles and structures against the brief independently. Skip a seeded choice if the required content, rights or state evidence is missing. Keep selection/library/catalog versions with the seed to reproduce the same draw. Use [art direction](art-direction.md) for an unresolved composition.
 
 For validated local tokens when needed:

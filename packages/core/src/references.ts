@@ -12,6 +12,7 @@ import {
 import { compositionLibrary, compositionLibrarySchema } from '@tasteforge/knowledge/compositions';
 import { briefSchema, seedSchema } from './schemas.js';
 import { createRandom, deriveSeed, weightedIndex } from './random.js';
+import { compositionSignals } from './composition-signals.js';
 
 const order = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id, 'en');
 const querySchema = z.string().trim().max(2000);
@@ -72,7 +73,7 @@ export function visualFamily(title: string): string {
   return families.find(([, pattern]) => pattern.test(title))?.[0] ?? 'unclassified';
 }
 
-export const INSPIRATION_SELECTION_VERSION = '2026.11.06.1';
+export const INSPIRATION_SELECTION_VERSION = '2026.12.13.1';
 export function referenceSummary(entry: ReferenceEntry) {
   const { content, ...metadata } = entry;
   return { ...metadata, contentCharacters: content.length };
@@ -199,6 +200,7 @@ export function inspire(
     ...brief.goals,
     ...brief.brandPersonality,
   ].join(' ');
+  const contextSignals = compositionSignals([...brief.goals, query]);
   const compositionExclusions: { id: string; reason: string }[] = [];
   const compositionPool = compositions.entries
     .filter((entry) => {
@@ -214,12 +216,15 @@ export function inspire(
         ['low', 'medium', 'high'].indexOf(brief.existingConstraints.maxComplexity)
       )
         reason = 'Complexity exceeds the fixed constraint.';
+      const conflict = entry.avoidWhen?.find((cue) => contextSignals.includes(cue));
+      if (!reason && conflict) reason = `Conflicts with the task signal: ${conflict}.`;
       if (reason) compositionExclusions.push({ id: entry.id, reason });
       return !reason;
     })
     .sort(order)
     .map((entry) => ({
       entry,
+      signals: contextSignals.filter((cue) => entry.preferWhen?.includes(cue)),
       ...relevance({ ...entry, summary: entry.suitableFor.join(' ') }, context, task),
     }));
   const compositionRandom = createRandom(
@@ -231,16 +236,17 @@ export function inspire(
   const compositionChoices: typeof compositionPool = [];
   const compositionRemaining = [...compositionPool];
   while (compositionRemaining.length && compositionChoices.length < count) {
-    const max = Math.max(...compositionRemaining.map((r) => r.score));
+    const strongest = Math.max(...compositionRemaining.map((r) => r.signals.length));
+    const tier = compositionRemaining.filter((r) => r.signals.length === strongest);
+    const max = Math.max(...tier.map((r) => r.score));
     const families = new Map<string, number>();
-    for (const r of compositionRemaining)
-      families.set(r.entry.family, (families.get(r.entry.family) ?? 0) + 1);
-    const weights = compositionRemaining.map(
+    for (const r of tier) families.set(r.entry.family, (families.get(r.entry.family) ?? 0) + 1);
+    const weights = tier.map(
       (r) => Math.exp((r.score - max) / 0.15) / families.get(r.entry.family)!,
     );
-    compositionChoices.push(
-      compositionRemaining.splice(weightedIndex(weights, compositionRandom), 1)[0]!,
-    );
+    const choice = tier[weightedIndex(weights, compositionRandom)]!;
+    compositionRemaining.splice(compositionRemaining.indexOf(choice), 1);
+    compositionChoices.push(choice);
   }
   const operational =
     task === 'dashboard' && /operator|operational|triage|real[- ]time/i.test(context);
@@ -344,6 +350,7 @@ export function inspire(
       .filter((s) => compositionChoices.some((r) => r.entry.sourceIds.includes(s.id)))
       .sort(order),
     compositionExclusions: compositionExclusions.sort(order),
+    contextSignals,
     inspirations: selected.map((r, index) => ({
       composition: compositionChoices.length
         ? compositionChoices[index % compositionChoices.length]!.entry
@@ -355,14 +362,16 @@ export function inspire(
         matchedTerms: r.matched,
         visualFamily: r.visualFamily,
         familyRepeatPenalty: r.familyRepeatPenalty,
+        compositionSignals: compositionChoices.length
+          ? compositionChoices[index % compositionChoices.length]!.signals
+          : [],
         compositionScore: compositionChoices.length
           ? compositionChoices[index % compositionChoices.length]!.score
           : null,
         compositionMatchedTerms: compositionChoices.length
           ? compositionChoices[index % compositionChoices.length]!.matched
           : [],
-        method:
-          'task-first composition pool; metadata overlap; source-balanced seeded treatments with soft known-family repeat penalty',
+        method: 'Task constraints and context signals, then seeded metadata and family weighting.',
       },
       readNext: [`tasteforge catalog ${r.entry.id} --format json`],
     })),
@@ -373,7 +382,7 @@ export function inspire(
       'Unknown complexity and unverified font/density/palette compatibility remain manual checks. Preserve every brief constraint when adapting.',
       'Task tags and metadata overlap are editorial heuristics, not a guarantee that a reference fits the product or improves UX.',
       'Template records are source-only structural observations, not rendered, installed or certified production templates. Human authorship is unverified.',
-      'Compositions are original planning heuristics with inspected source pointers. suitableFor/avoid and content prerequisites require interpretation; metadata matching does not verify them. Style and composition compatibility is an adaptation decision, not a validated joint design.',
+      'Context signals use a limited English and Vietnamese phrase list. Inspect suitableFor, avoid and available content before applying the proposed art direction.',
       'Visual families are coarse title-based editorial labels, not measured visual similarity. Unclassified styles receive no family penalty; known-family repeats multiply sampling weight by 0.4 per prior selection.',
       ...(compositionChoices.length < count && compositionChoices.length
         ? [
@@ -382,7 +391,7 @@ export function inspire(
         : []),
       ...(!compositionChoices.length
         ? [
-            `No eligible composition matches task '${task}', fixed density and complexity; returned null without relaxing constraints.`,
+            `No eligible composition matches task '${task}' under the constraints and detected conflicts. See compositionExclusions.`,
           ]
         : []),
       ...(!templates.length

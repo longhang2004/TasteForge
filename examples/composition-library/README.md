@@ -1,6 +1,6 @@
 # Composition field guide
 
-This is a local, content-driven guide to twelve **original composition observations/adaptations**, three each for work, commerce, reading and exploration. It reads `packages/knowledge/src/data/compositions.json` directly; it does not maintain a second copy of the cards. The original dataset remains separate from the 642 imported MIT reference records.
+This is a local, content-driven guide to thirteen **original composition observations/adaptations** across work, commerce, reading and exploration. It reads `packages/knowledge/src/data/compositions.json` directly; it does not maintain a second copy of the cards. The original dataset remains separate from the 642 imported MIT reference records.
 
 Serve the repository root, then open `/examples/composition-library/`. For example, from the repository root:
 
@@ -14,7 +14,7 @@ The filters combine group, indexed task and free text. Reset recovers from an em
 
 Mode: **Read**. The visitor is choosing an information relationship and understanding its limits. A field-guide presentation pairs a labelled schematic with the reason it might fit. The wide view holds diagram and explanation together; narrow view preserves diagram → title → fit → decisions → optional details. Each card has two treatment decisions grounded in the content relationship.
 
-Newsreader gives titles a reading voice; Archivo keeps labels, states and annotations compact and legible. Both are local reviewed OFL files supplied by the typography task. The paper/ink palette supports extended reading under ordinary ambient light. One restrained brown marks focus and hover. Ruled separations establish a continuous index; cards do not imitate twelve finished product surfaces. The interface has no decorative imagery or invented product claims.
+Newsreader gives titles a reading voice; Archivo keeps labels, states and annotations compact and legible. Both are local reviewed OFL files supplied by the typography task. The paper/ink palette supports extended reading under ordinary ambient light. One restrained brown marks focus and hover. Ruled separations connect the schematics into a continuous index. The interface has no decorative imagery or invented product claims.
 
 ## Evidence and reuse limits
 
@@ -35,7 +35,7 @@ Fonts have separate notices under [fonts/](fonts/) and provenance in [fonts/spec
 No dependencies are installed by this example. Browser checks use the existing Playwright/axe runtime in `examples/inventory-workbench/tools/node_modules`:
 
 ```bash
-node examples/composition-library/check.mjs pass-04
+node examples/composition-library/check.mjs pass-07
 python3 examples/composition-library/verify-sources.py
 ```
 
@@ -45,6 +45,8 @@ First failure is retained in `evidence/pass-01/report.json`: the test server app
 
 The first actual UI inspection is retained in `evidence/pass-02/`. All interaction assertions passed and axe reported no violations. A 40-character revision in an open source disclosure produced 3 px of horizontal overflow at 320 px in that run. The correction makes long source metadata wrap at any character; diagram groups also receive an explicit semantic role for their accessible names. The final confirmation uses `evidence/pass-03/`. CDP records the actual custom font mapping for all six visible gallery specimens, in addition to delivery flags.
 
-Final confirmation: **25 recorded checks, zero failures, zero axe violations or incomplete results** at 320/390/1440 px. All six gallery specimens mapped to custom fonts in CDP for their declared sample. The load-error screenshot originally showed the global unavailable status while the retry action was below the viewport; `evidence/error-recapture/` retains a normally scrolled capture of the error and retry action, with no UI change. The checker now captures that region directly. Every final screenshot was opened for visual inspection.
+Pass 03 recorded 25 checks with zero failures, axe violations or incomplete results at 320/390/1440 px. All six gallery specimens mapped to custom fonts in CDP for their declared sample. The load-error screenshot originally showed the global unavailable status while the retry action was below the viewport. `evidence/error-recapture/` retains a normally scrolled capture of the error and retry action, with no UI change. The checker now captures that region directly.
+
+The [December register and type run](evidence/pass-05/report.json) recorded 40 checks with zero failures. The 26 axe scans reported no violations or incomplete results. Blocking fonts exposed a 327 px page at 320 px during development. The heading now scales down and wraps. The retained run includes 90 font mappings across five families, three Vietnamese strings, three widths and two delivery states. The nine selected screenshots include the [narrow register](evidence/pass-05/320-portfolio-register.png), [local fonts](evidence/pass-05/320-vi-local.png) and [fallback](evidence/pass-05/320-vi-fallback.png). These are gallery checks. The proposed archive workflow still needs an implementation to test.
 
 The one-time [Impeccable detector output](evidence/detector.json) retains two warnings for independent review: the large introductory statement uses 1.28 leading (body uses 1.55), and the deliberate paper palette matches its cream heuristic. These are documented visual choices, not suppressed findings. Human usability, assistive-technology operation and source runtime behavior remain untested.

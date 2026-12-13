@@ -21,6 +21,24 @@ afterEach(async () => {
 });
 
 describe('CLI integration and exit contract', () => {
+  it('explains media conflicts and the chosen art direction in text mode', () => {
+    expect(cli('init').status).toBe(0);
+    const output = cli(
+      'inspire',
+      '--task',
+      'portfolio',
+      '--count',
+      '1',
+      '--query',
+      'look up by ID without photos',
+    );
+    expect(output.status).toBe(0);
+    expect(output.stdout).toContain('Collection record register');
+    expect(output.stdout).toContain('missing-images');
+    expect(output.stdout).toContain('When an image is missing');
+    expect(output.stdout).toContain('exploration-query-results');
+  });
+
   it('reads the external catalog and samples attributed inspiration without writing project artifacts', async () => {
     expect(cli('init').status).toBe(0);
     const files = await readdir(path.join(root, '.tasteforge'));

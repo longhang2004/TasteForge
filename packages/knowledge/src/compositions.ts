@@ -5,6 +5,23 @@ import { taskTypeSchema } from './reference-schemas.js';
 const label = z.string().min(1).max(2000);
 const id = z.string().regex(/^[a-z][a-z0-9-]{1,179}$/);
 const notes = z.array(label).min(1).max(20);
+const signalSchema = z.enum([
+  'visual-browse',
+  'missing-images',
+  'compare-records',
+  'aligned-rows',
+  'lookup-id',
+  'urgent-work',
+  'trend',
+  'specifications',
+  'dependent-options',
+  'curated-selection',
+  'sequential-steps',
+  'hierarchy',
+  'peer-routes',
+  'annotated-evidence',
+]);
+export type CompositionSignal = z.infer<typeof signalSchema>;
 export const compositionSourceSchema = z
   .object({
     id,
@@ -33,6 +50,8 @@ export const compositionSchema = z
     complexity: z.enum(['low', 'medium', 'high']),
     suitableFor: notes,
     avoid: notes,
+    preferWhen: z.array(signalSchema).optional(),
+    avoidWhen: z.array(signalSchema).optional(),
     anatomy: notes,
     narrow: label,
     states: notes,
