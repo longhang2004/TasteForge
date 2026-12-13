@@ -13,6 +13,8 @@ Open the [gallery](index.html), jump to a task family and use the launch link. A
 
 The gallery is a static reference layer beside `catalog` and `inspire`. The recipes are suitable starting points for a human or agent. The original local study and pilot reports retain their test scopes and claim limits.
 
+The [browser recipes](recipes.html) give each family a linkable section with the design choice, check and source. The [full Markdown notes](DESIGN.md) include the detailed source and rights record.
+
 ## Browser checks
 
 The verifier uses the existing Playwright and axe installation under `examples/inventory-workbench/tools`. With the server command above running:
@@ -28,4 +30,4 @@ The [first run](evidence/pass-01/report.json) reached the composition study shel
 
 The [Impeccable scan](evidence/impeccable.json) identifies a familiar typeface and warm palettes. Fraunces' print character suits the fictional exhibition, and the warm grounds support the paper examples. The scan also flags programme/row padding. The visible programme content is inset by its inner shell, and each event has 16 px block padding. The viewport captures retain that spacing and actual keyboard focus.
 
-The [final report](evidence/pass-04/report.json) records 41 passing checks, 12 natural viewport captures, nine axe scans with zero violations or incomplete findings, and zero page errors or external requests. The final browser pass took 30.589 seconds. The landing thumbnails in the gallery use the second pass, whose landing source has the same hashes. Ten reused captures match their historical manifests and the proofdesk source matches its acceptance record. The original task studies supply deeper behavior evidence. This increment measures link and browser behavior in the checked states. Human preference, usability across products and total development cost remain unknown.
+The [original gallery report](evidence/pass-04/report.json) records 41 passing checks, 12 natural viewport captures, nine axe scans with zero violations or incomplete findings, and zero page errors or external requests. The final browser pass took 30.589 seconds. The landing thumbnails in the gallery use the second pass, whose landing source has the same hashes. Ten reused captures match their historical manifests and the proofdesk source matches its acceptance record. The original task studies supply deeper behavior evidence. This increment measures link and browser behavior in the checked states. Human preference, usability across products and total development cost remain unknown.

@@ -78,9 +78,21 @@ a:hover {
   font-weight: 700;
   text-decoration: none;
 }
-.masthead a:focus-visible,
-.launch:focus-visible {
+.masthead a:focus-visible {
   outline-color: #a991ec;
+}
+.recipes {
+  max-width: 66ch;
+  padding-block: 3rem;
+}
+.recipes section {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+}
+.recipes h2 {
+  font:
+    500 2rem/1.15 Newsreader,
+    serif;
 }
 .intro,
 .entry {

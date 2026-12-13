@@ -25,7 +25,14 @@ const report = {
   pageErrors: [],
   externalRequests: [],
 };
-for (const file of ['index.html', 'library.css', 'landing.html', 'landing.css', 'check.mjs']) {
+for (const file of [
+  'index.html',
+  'recipes.html',
+  'library.css',
+  'landing.html',
+  'landing.css',
+  'check.mjs',
+]) {
   report.source[file] = sha256(await readFile(new URL(file, import.meta.url)));
 }
 
@@ -133,6 +140,29 @@ try {
           const url = await link.evaluate((el) => el.href);
           assert((await context.request.get(url)).ok(), url);
         }
+      }
+    });
+    await check(`gallery ${width} recipe destinations`, async () => {
+      const recipes = await page.locator('article').evaluateAll((cards) =>
+        cards.map((card) => ({
+          family: card.id,
+          href: card.querySelector('.references a').href,
+          title: card.querySelector('h2').textContent,
+        })),
+      );
+      const reader = await context.newPage();
+      try {
+        for (const { family, href, title } of recipes) {
+          await reader.goto(href);
+          const section = reader.locator('section:target');
+          assert.equal(await section.count(), 1, href);
+          assert.equal(await section.getAttribute('id'), family);
+          assert.equal(await section.locator('h2').innerText(), title);
+          assert(await section.locator('a[href]').count());
+        }
+        await inspect(reader, `recipes ${width}`);
+      } finally {
+        await reader.close();
       }
     });
     await page.reload();
