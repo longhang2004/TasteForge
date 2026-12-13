@@ -28,6 +28,8 @@ Exact revisions are in [reference-pins.json](../scripts/reference-pins.json); in
 
 ## Use the catalog
 
+For a runnable starting point, browse the [template library](../examples/template-library/README.md). Its six task families pair local demo routes with design recipes, provenance and desktop/narrow captures. Use `catalog` and `inspire` to find additional reference material for the same task.
+
 Build from source, initialize a project or supply an existing project-local brief, then inspect a small relevant set:
 
 ```bash

@@ -1,5 +1,7 @@
 # Examples
 
+[Runnable template library](template-library/README.md) pairs six task families with design recipes, width-specific captures and ten local demo routes. It uses the maintained composition pairs and the ShiftPress slice, with a new fictional exhibition landing page.
+
 [Composition field guide](composition-library/README.md) adds twelve original schematic composition cards, fit/tradeoff/source details and local licensed typography specimens. It teaches information relationships; it is separate from the runnable studies and fresh evaluation outputs.
 
 [Composition studies](composition-studies/README.md) provides four runnable conventional/adapted pairs: operational work, commerce decision, editorial reading and collection exploration. Each uses shared declared fixtures, original licensed diagrams, natural-state evidence and explicit tradeoffs. These authored teaching cases are separate from the [fresh quality/identity pilot](../evals/runs/2026-11-02-quality-identity-forward-test/README.md).
