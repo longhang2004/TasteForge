@@ -2,6 +2,8 @@
 
 Use Standard effort when the task structure is sufficiently clear. Use Explore only for a material unresolved structure or an explicit request for alternatives.
 
+For an explicit request to research what people find appealing or original, use [design evidence discovery](../references/design-evidence.md) before choosing the visual treatment.
+
 1. **Read context once.** Inspect relevant components, tokens, supplied content and constraints. Name the user's successful outcome, facts needed together, consequence at commitment and relevant state/recovery path. Resolve material unknowns; keep reversible assumptions explicit.
 2. **Choose a task structure.** Start from existing product evidence or a familiar appropriate pattern. Record task / constraints / choice / checks briefly in existing guidance. Read [design principles](../references/design-principles.md) or [surface purpose](../references/surface-purpose.md) only if they resolve a decision. Standard does not require web research or two prototypes. For genuine structural uncertainty, use [research](research-and-plan.md); build only the representative alternatives needed to choose.
 3. **Shape the visible result from the content.** Decide what the visitor should see together and which real artifact, task or constraint drives that arrangement. Preserve established tokens where they fit. If a reference would resolve a real gap, admit it under the [reference evidence rules](../references/reference-sources.md) and record the transfer. [Art direction](../references/art-direction.md) helps when the product could still be swapped out without changing the design. [Catalog use](../references/catalog-use.md) is optional discovery.

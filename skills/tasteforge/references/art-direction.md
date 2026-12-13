@@ -9,7 +9,7 @@ Use four short fields in existing guidance when persistence helps:
 - **Application:** preserve those relationships across widths and relevant decision/error/return states. Keep focus, reading order, performance and existing language/font/access constraints.
 - **Evidence/tradeoff:** what was inspected or executed, what changed, where the familiar alternative is equally good/better, and what remains unassessed.
 
-For sourced design decisions, use the [reference evidence rules](reference-sources.md). Transfer a relationship the observed state supports. Choose this project's own imagery, copy, typography, proportions and emphasis.
+For research on visual preferences or creative systems, use [design evidence discovery](design-evidence.md). Apply the [reference evidence rules](reference-sources.md) to each proposed transfer. Choose the product's own imagery, typography, proportions and language. Ground the adaptation in the inspected state and record its tradeoff.
 
 For an unresolved wording or secondary-state concern, use [copy and state coherence](copy-and-state-coherence.md) to inspect information value, truthful status and retained meaning; keep it scoped to the current decision.
 

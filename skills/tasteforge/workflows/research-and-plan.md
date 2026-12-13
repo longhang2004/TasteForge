@@ -8,7 +8,7 @@ Name the primary action, facts needed together, consequence of error, return/edi
 
 ## Retrieve enough evidence
 
-Read the [reference evidence rules](../references/reference-sources.md), then inspect the most relevant supplied or local material. Search the web when a consequential gap remains and browsing is available. Describe the missing relationship in the query, such as preserving a filtered queue after opening one record.
+Read the [reference evidence rules](../references/reference-sources.md) and inspect supplied material first. For an explicit request about visual preferences, originality or a broad survey, follow [design evidence discovery](../references/design-evidence.md) across the live web. For other tasks, search when a consequential gap remains. Describe the missing relationship in the query, such as preserving a filtered queue after opening one record.
 
 One admissible source may settle the decision. Extend the search for a named gap, a material conflict or a separate visual question. [Catalog use](../references/catalog-use.md) can find offline leads. Leave uninspected or mismatched sources out of the rationale. When access is limited, make an explicit local decision and record the uncertainty.
 
