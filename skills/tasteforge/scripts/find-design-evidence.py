@@ -3,6 +3,7 @@
 import argparse
 import gzip
 from html import unescape
+from http.client import HTTPException
 import io
 import json
 import re
@@ -114,7 +115,7 @@ def main():
     except HTTPError as error:
         print(f"{args.index}: HTTP {error.code}; retry-after: {error.headers.get('Retry-After', 'unspecified')}", file=sys.stderr)
         return 1
-    except (OSError, EOFError, zlib.error, ValueError, KeyError, TypeError, AttributeError) as error:
+    except (OSError, HTTPException, EOFError, zlib.error, ValueError, KeyError, TypeError, AttributeError) as error:
         print(f"{args.index}: search unavailable ({error})", file=sys.stderr)
         return 1
     print(json.dumps(result, ensure_ascii=False, indent=2))

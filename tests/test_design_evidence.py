@@ -7,6 +7,7 @@ import json
 import unittest
 import zlib
 from contextlib import redirect_stderr, redirect_stdout
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -103,6 +104,12 @@ class DesignEvidenceTest(unittest.TestCase):
                 self.assertEqual((status, output), (1, ""))
                 self.assertIn("unavailable", error)
                 self.assertNotIn("Traceback", error)
+
+    def test_interrupted_chunk_reports_unavailable_without_partial_leads(self):
+        with patch.object(search, "response_json", side_effect=IncompleteRead(b'{"items":')):
+            status, output, error = self.invoke("questions", "chart labels", {})
+        self.assertEqual((status, output), (1, ""))
+        self.assertIn("search unavailable", error)
 
     def test_systems_link_to_repository(self):
         rows = [{"full_name": "city/design-system"}, {"full_name": "wrong/with/extra"}]
